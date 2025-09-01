@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oishii Clone</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding-top: 56px; /* offset for fixed navbar */
+      scroll-behavior: smooth; 
+    }
+    /* section {
+      padding: 60px 0;
+    } */
+
+    /* Navbar */
+    .navbar {
+      transition: background-color 0.3s ease;
+    }
+    .navbar.scrolled {
+      background-color: #fff !important;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      color: #d62828 !important;
+    }
+    .nav-link {
+      font-weight: 500;
+      color: #333 !important;
+    }
+    .nav-link:hover {
+      color: #d62828 !important;
+    }
+    /* Hero Section */
+    #hero {
+      background: url('stra3.jpg') 
+                  center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    #hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+    #hero p {
+      font-size: 1.25rem;
+    }
+    #hero .btn {
+      background-color: #d62828;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+    #hero .btn:hover {
+      background-color: #a71e1e;
+    }
+    /* About Section */
+    #about h2 {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    #hero .container {
+      /* background-color:black;
+      padding: 20px; */
+      border-radius: 10px;
+    }
+    #about p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+    /* Product Images */
+    #products h2 {
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+    .product-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .product-card img{
+      width: 100%;          /* make it fill the card */
+      height: 250px;        /* fixed height for all product images */
+      object-fit: cover;    /* crops instead of stretching */
+      border-radius: 10px;  /* rounded corners like the first one */
+      transition: transform 0.3s;
+      
+
+    }
+    a img{
+      border: none;
+    text-decoration: none;
+
+    }
+    a{
+      text-decoration: none;
+    color: inherit;
+
+    }
+    a:hover{
+      color: #dc3545; 
+
+    }
+    /* .product-card h4{
+      text-decoration: none;
+      color: inherit;
+      border: none;
+      text-decoration: none;
+    } */
+    .product-card img:hover {
+      transform: scale(1.05);
+     
+    }
+     /* Contact Section */
+    #contact h2 {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    #contact input, #contact textarea {
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    #contact button {
+      background-color: #d62828;
+      color: #fff;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+    #contact button:hover {
+      background-color: #0d0303;
+    }
+    /* Footer */
+    /* footer {
+      background-color: #f8f9fa;
+      padding: 20px 0;
+    } */
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold " href="#">Oishii</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <!-- <a href="#products" class="btn btn-outline-dark position-relative ">
+  <i class="bi bi-cart"></i>
+  
+  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+    0
+  </span>
+</a> -->
+        <div class="d-flex  ">
+        <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#signupModal">Sign Up</button>
+      </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="text-center p-3">
+    <div class="container p-3">
+      <h1 class="display-4 text-white fw-bold">Welcome to Oishii</h1>
+      <p class="lead text-white">The world's sweetest strawberries.</p>
+      <a href="#products" class="btn btn-primary btn-lg">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container p-5">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <img src="stra5" class="img-fluid rounded" alt="About Oishii">
+        </div>
+        <div class="col-md-6">
+          <h2>About Oishii</h2>
+          <p>Oishii is redefining the strawberry experience with the sweetest, most flavorful berries grown using advanced indoor farming techniques.</p>
+          <p>Our mission is to bring the joy of perfect strawberries to people all year round.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="bg-light p-3">
+    <div class="container text-center">
+      <h2 class="mb-5">Our Products</h2>
+      <div class="row">
+        <div class="col-md-4 product-card">
+          <a href="berry box.html">
+          <img src="IMG_6746.webp" class="img-fluid" alt="Berry Box">
+          <h4 class="mt-3">Berry Box</h4>
+          </a>
+          <div class="card-body">
+          <p>Fresh, sweet strawberries delivered straight to your door.</p>
+          </div>
+        </div>
+        <div class="col-md-4 product-card">
+          <a href="omakase berries.html">
+          <img src="oma.webp" class="img-fluid" alt="Omakase Berries" >
+          <h4 class="mt-3">Omakase Berries</h4>
+          </a>
+          <div class="card-body">
+          <p>Premium selection of the finest berries we grow.</p>
+          </div>
+      
+        </div>
+        <div class="col-md-4 product-card">
+          <a href="gift box.html">
+          <img src="gif.webp" class="img-fluid" alt="Gift Box">
+          <h4 class="mt-3">Gift Box</h4>
+          </a>
+          <div class="card-body">
+          <p>The perfect gift for any berry lover.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container text-center">
+      <h2>Contact Us</h2>
+      <p>We’d love to hear from you! Send us a message.</p>
+      <form class="row g-3 justify-content-center">
+        <div class="col-md-5">
+          <input type="text" class="form-control" placeholder="Your Name">
+        </div>
+        <div class="col-md-5">
+          <input type="email" class="form-control" placeholder="Your Email">
+        </div>
+        <div class="col-md-10">
+          <textarea class="form-control" rows="4" placeholder="Your Message"></textarea>
+        </div>
+        <div class="col-md-10">
+          <button type="submit" class="btn btn-primary">Send</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center bg-dark text-white p-3">
+    <div class="container">
+      <p>&copy; 2025 Oishii Clone. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h5 class="modal-title">Login</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+
+        <!-- ✅ Your form goes here -->
+        <form onsubmit="event.preventDefault(); window.location.href='webboot.html';">
+          <div class="mb-3">
+            <label>Email</label>
+            <input placeholder="Enter Your Email ID"  type="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>Password</label>
+            <input placeholder="Enter Your Password" type="password" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+<!-- Signup Modal -->
+<div class="modal fade" id="signupModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Sign Up</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label>Full Name</label>
+            <input placeholder="Enter Your Full Name" type="text" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>Email</label>
+            <input placeholder="Enter Your Email ID" type="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>Password</label>
+            <input placeholder="Enter Your Password" type="password" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Sign Up</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </body>
+</html>
